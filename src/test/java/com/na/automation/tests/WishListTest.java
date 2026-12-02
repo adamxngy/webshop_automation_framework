@@ -4,11 +4,12 @@ import com.na.automation.business.model.User;
 import com.na.automation.business.pages.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import com.na.automation.core.annotations.TestCaseId;
 
 public class WishListTest extends BaseTest {
+    @TestCaseId("TC-02")
     @Test
     public void manageWishlist() {
-        // TC-02
         // logging in
         String email = System.getenv("DWS_EMAIL");
         String password = System.getenv("DWS_PASSWORD");

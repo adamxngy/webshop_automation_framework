@@ -7,13 +7,14 @@ import com.na.automation.business.service.ComputerService;
 import com.na.automation.core.config.ConfigurationReader;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import com.na.automation.core.annotations.TestCaseId;
 
 import java.math.BigDecimal;
 
 public class ShoppingCartTest  extends BaseTest {
+    @TestCaseId("TC-03")
     @Test
     public void configureAndManageComputer() {
-        // TC-03
         // select computer to configure
         ComputerConfiguration configuration = ComputerDataService.getComputerConfiguration();
         String productName = configuration.getProductName();

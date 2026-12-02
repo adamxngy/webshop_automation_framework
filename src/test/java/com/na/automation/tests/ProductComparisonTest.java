@@ -6,14 +6,13 @@ import com.na.automation.business.pages.ProductPage;
 import com.na.automation.business.pages.SearchResultsPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import com.na.automation.core.annotations.TestCaseId;
 
 public class ProductComparisonTest extends BaseTest {
-
+    @TestCaseId("TC-01")
     @Test(
     )
     public void compareProducts() {
-        // TC-01
-
         // searching for first product, adding it to comparison list
         String productName = "14.1-inch Laptop";
 
