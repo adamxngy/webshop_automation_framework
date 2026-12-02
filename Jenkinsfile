@@ -12,7 +12,7 @@ pipeline {
     parameters {
         choice(
             name: 'browser',
-            choices: ['chrome', 'firefox', 'edge'],
+            choices: ['chrome', 'firefox'],
             description: 'Select browser'
         )
 
