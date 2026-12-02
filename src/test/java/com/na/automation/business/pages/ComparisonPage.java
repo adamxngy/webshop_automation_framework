@@ -1,5 +1,6 @@
-package com.na.automation.pages;
+package com.na.automation.business.pages;
 
+import com.na.automation.core.page.AbstractPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -14,10 +15,12 @@ public class ComparisonPage extends AbstractPage {
     }
 
     public boolean isOpened() {
+        logger.debug("Checking whether comparison page is displayed");
         return wait.until(ExpectedConditions.urlContains("/compareproducts"));
     }
 
     public boolean containsProduct(String productName) {
+        logger.debug("Checking comparison list for: {}", productName);
         By productLocator = By.xpath("//tr[contains(@class,'product-name')]//a[normalize-space(.)='"+ productName + "']");
         return wait.until(ExpectedConditions.visibilityOfElementLocated(productLocator)).isDisplayed();
 
@@ -25,6 +28,7 @@ public class ComparisonPage extends AbstractPage {
     }
 
     public String getProductPrice(String productName) {
+        logger.debug("Reading comparison price of: {}", productName);
         By productNameLocator = By.xpath("//tr[contains(@class,'product-name')]//a[normalize-space(.)='" + productName + "']");
         WebElement productLink = wait.until(ExpectedConditions.visibilityOfElementLocated(productNameLocator));
 
@@ -41,10 +45,12 @@ public class ComparisonPage extends AbstractPage {
     private WebElement clearListButton;
 
     public ComparisonPage clearList() {
+        logger.info("Clearing comparison list");
         wait.until(ExpectedConditions.elementToBeClickable(clearListButton)).click();
         return this;
     }
     public boolean isProductAbsent(String productName) {
+        logger.debug("Checking whether product is absent: {}", productName);
         By productLocator = By.xpath("//tr[contains(@class,'product-name')]//a[normalize-space(.)='" + productName + "']");
         return wait.until(ExpectedConditions.invisibilityOfElementLocated(productLocator));
     }

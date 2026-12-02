@@ -1,4 +1,4 @@
-package com.na.automation.pages;
+package com.na.automation.business.pages;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -18,21 +18,25 @@ public class ConfigureComputerPage extends ProductPage {
     private WebElement ramDropDown;
 
     public ConfigureComputerPage selectProcessor(String processor) {
+        logger.info("Selecting processor: {}", processor);
         Select select = new Select(processorDropDown);
         select.selectByVisibleText(processor);
         return this;
     }
 
     public ConfigureComputerPage selectRam(String ram) {
+        logger.info("Selecting RAM: {}", ram);
         Select select = new Select(ramDropDown);
         select.selectByVisibleText(ram);
         return this;
     }
 
     public String getSelectedProcessor() {
+        logger.debug("Reading selected processor");
         return new Select(processorDropDown).getFirstSelectedOption().getText().trim();
     }
     public String getSelectedRam() {
+        logger.debug("Reading selected RAM");
         return new Select(ramDropDown).getFirstSelectedOption().getText().trim();
     }
 
@@ -43,6 +47,7 @@ public class ConfigureComputerPage extends ProductPage {
     private WebElement windows10Button;
 
     public ConfigureComputerPage selectHdd400() {
+        logger.info("Selecting 400 GB HDD");
         if (!hdd400GbButton.isSelected()) {
             wait.until(ExpectedConditions.elementToBeClickable(hdd400GbButton)).click();
         }
@@ -50,6 +55,7 @@ public class ConfigureComputerPage extends ProductPage {
     }
 
     public ConfigureComputerPage selectWindows10() {
+        logger.info("Selecting Windows 10");
         if (!windows10Button.isSelected()) {
             wait.until(ExpectedConditions.elementToBeClickable(windows10Button)).click();
         }
@@ -57,10 +63,12 @@ public class ConfigureComputerPage extends ProductPage {
     }
 
     public boolean isHDD400GbSelected() {
+        logger.debug("Checking HDD selection");
         return hdd400GbButton.isSelected();
     }
 
     public boolean isWindows10Selected() {
+        logger.debug("Checking OS selection");
         return windows10Button.isSelected();
     }
 
@@ -80,6 +88,7 @@ public class ConfigureComputerPage extends ProductPage {
     }
 
     public ConfigureComputerPage selectSoftware() {
+        logger.info("Selecting all options");
         selectCheckbox(officeCheckbox);
         selectCheckbox(acrobatReaderCheckbox);
         selectCheckbox(totalCommanderCheckbox);
@@ -87,6 +96,7 @@ public class ConfigureComputerPage extends ProductPage {
     }
 
     public boolean areSOftwaresSelected() {
+        logger.debug("Checking software selections");
         return officeCheckbox.isSelected() && acrobatReaderCheckbox.isSelected() && totalCommanderCheckbox.isSelected();
     }
 
@@ -100,12 +110,15 @@ public class ConfigureComputerPage extends ProductPage {
     private WebElement shoppingCartUrl;
 
     public ConfigureComputerPage addToCart() {
+        logger.info("Adding the configured computer to the cart");
         wait.until(ExpectedConditions.elementToBeClickable(addToCartButton)).click();
         wait.until(ExpectedConditions.visibilityOf(successNotification));
         return this;
     }
 
     public ShoppingCartPage openShoppingCart() {
+        logger.info("Opening shopping cart");
+        wait.until(ExpectedConditions.invisibilityOf(successNotification));
         wait.until(ExpectedConditions.elementToBeClickable(shoppingCartUrl)).click();
         return new ShoppingCartPage(driver);
     }

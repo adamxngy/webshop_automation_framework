@@ -1,6 +1,10 @@
 package com.na.automation.tests;
 
-import com.na.automation.pages.*;
+import com.na.automation.business.model.ComputerConfiguration;
+import com.na.automation.business.pages.*;
+import com.na.automation.business.service.ComputerDataService;
+import com.na.automation.business.service.ComputerService;
+import com.na.automation.core.config.ConfigurationReader;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -11,7 +15,9 @@ public class ShoppingCartTest  extends BaseTest {
     public void configureAndManageComputer() {
         // TC-03
         // select computer to configure
-        String productName = "Build your own computer";
+        ComputerConfiguration configuration = ComputerDataService.getComputerConfiguration();
+        String productName = configuration.getProductName();
+
         HomePage homePage = new HomePage(driver).open();
 
         Assert.assertTrue(homePage.isOpened(), "home page should be open");
@@ -23,25 +29,16 @@ public class ShoppingCartTest  extends BaseTest {
         Assert.assertEquals(computerPage.getProductName(), productName, "correct computer page should be displayed");
 
         // configure computer
-        String processor = "2.5 GHz Intel Pentium Dual-Core E2200 [+15.00]";
-        String ram = "8GB [+60.00]";
+        ComputerService.configureComputer(computerPage, configuration);
 
-        computerPage.selectProcessor(processor);
-        computerPage.selectRam(ram);
-
-        Assert.assertEquals(computerPage.getSelectedProcessor(), processor, "incorrect processor selected");
-        Assert.assertEquals(computerPage.getSelectedRam(), ram, "incorrect RAM selected");
+        Assert.assertEquals(computerPage.getSelectedProcessor(), configuration.getProcessor(), "incorrect processor selected");
+        Assert.assertEquals(computerPage.getSelectedRam(), configuration.getRam(), "incorrect RAM selected");
 
         // selecting radio buttons
-        computerPage.selectHdd400();
-        computerPage.selectWindows10();
-
         Assert.assertTrue(computerPage.isHDD400GbSelected(), "400 GB HDD should be selected");
         Assert.assertTrue(computerPage.isWindows10Selected(), "windows 10 should be selected");
 
         // selecting checkboxes
-        computerPage.selectSoftware();
-
         Assert.assertTrue(computerPage.areSOftwaresSelected(), "all software should be selected");
 
         // add to cart
@@ -53,8 +50,8 @@ public class ShoppingCartTest  extends BaseTest {
 
         String attributes = shoppingCartPage.getProductAttributes(productName);
 
-        Assert.assertTrue(attributes.contains("2.5 GHz Intel Pentium Dual-Core E2200 [+15.00]"), "incorrect processor in cart");
-        Assert.assertTrue(attributes.contains("8GB"), "incorrect RAM in cart");
+        Assert.assertTrue(attributes.contains(configuration.getProcessor()), "incorrect processor in cart");
+        Assert.assertTrue(attributes.contains(configuration.getRam().split(" ")[0]), "incorrect RAM in cart");
         Assert.assertTrue(attributes.contains("400 GB"), "incorrect HDD in cart");
         Assert.assertTrue(attributes.contains("Windows 10"), "incorrect OS in cart");
         Assert.assertTrue(attributes.contains("Microsoft Office"), "Office missing from cart");
@@ -62,11 +59,12 @@ public class ShoppingCartTest  extends BaseTest {
         Assert.assertTrue(attributes.contains("Total Commander"), "Total Commander missing from cart");
 
         // updating quantity
-        shoppingCartPage.changeQuantity(productName, 2);
-        Assert.assertEquals(shoppingCartPage.getProductQuantity(productName), 2, "cart quantity should be 2");
+        int quantity = Integer.parseInt(ConfigurationReader.getProperty("cart.quantity"));
+        shoppingCartPage.changeQuantity(productName, quantity);
+        Assert.assertEquals(shoppingCartPage.getProductQuantity(productName), quantity, "incorrect cart quantity");
 
         BigDecimal unitPrice = parsePrice(shoppingCartPage.getProductUnitPrice(productName));
-        BigDecimal expectedTotal = unitPrice.multiply(BigDecimal.valueOf(2));
+        BigDecimal expectedTotal = unitPrice.multiply(BigDecimal.valueOf(quantity));
         BigDecimal actualTotal = parsePrice(shoppingCartPage.getProductSubtotal(productName));
         Assert.assertEquals(actualTotal.compareTo(expectedTotal), 0, "cart total should be equal tp unit price multiplied by quantity");
 

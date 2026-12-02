@@ -1,6 +1,7 @@
 package com.na.automation.tests;
 
-import com.na.automation.pages.*;
+import com.na.automation.business.model.User;
+import com.na.automation.business.pages.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -15,12 +16,14 @@ public class WishListTest extends BaseTest {
         Assert.assertNotNull(email, "DWS_EMAIL env variable is missing");
         Assert.assertNotNull(password, "DWS_PASSWORD env variable is missing");
 
+        User user = new User(email, password);
+
         HomePage homePage = new HomePage(driver).open();
 
         Assert.assertTrue(homePage.isOpened(), "Home page should be displayed");
 
         LoginPage loginPage = homePage.openLoginPage();
-        HomePage loggedInPage = loginPage.login(email, password);
+        HomePage loggedInPage = loginPage.login(user);
 
         Assert.assertTrue(loggedInPage.isLoggedIn(), "user should be logged in");
 

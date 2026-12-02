@@ -1,9 +1,9 @@
 package com.na.automation.tests;
 
-import com.na.automation.pages.ComparisonPage;
-import com.na.automation.pages.HomePage;
-import com.na.automation.pages.ProductPage;
-import com.na.automation.pages.SearchResultsPage;
+import com.na.automation.business.pages.ComparisonPage;
+import com.na.automation.business.pages.HomePage;
+import com.na.automation.business.pages.ProductPage;
+import com.na.automation.business.pages.SearchResultsPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 

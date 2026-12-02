@@ -1,5 +1,6 @@
-package com.na.automation.pages;
+package com.na.automation.business.pages;
 
+import com.na.automation.core.page.AbstractPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -12,6 +13,7 @@ public class WishlistPage extends AbstractPage {
     }
 
     public boolean containsProduct(String productName) {
+        logger.debug("Checking wishlist for: {}", productName);
         By productLocator = By.linkText(productName);
 
         return wait.until(ExpectedConditions.visibilityOfElementLocated(productLocator)).isDisplayed();
@@ -23,12 +25,14 @@ public class WishlistPage extends AbstractPage {
     }
 
     public String getProductPrice(String productName) {
+        logger.debug("Reading wishlist price of: {}", productName);
         WebElement productRow = getProductRow(productName);
         WebElement priceElement = productRow.findElement(By.cssSelector("td.unit-price span.product-unit-price"));
         return priceElement.getText().trim();
     }
 
     public int getProductQuantity(String productName) {
+        logger.debug("Reading wishlist quantity of: {}", productName);
         WebElement productRow = getProductRow(productName);
         WebElement quantityInput = productRow.findElement(By.cssSelector("input.qty-input"));
         return Integer.parseInt(quantityInput.getDomProperty("value"));
@@ -38,6 +42,7 @@ public class WishlistPage extends AbstractPage {
     private WebElement updateWishlistButton;
 
     public WishlistPage removeProduct(String productName) {
+        logger.info("Removing product from wishlist: {}", productName);
         WebElement productRow = getProductRow(productName);
         WebElement removeCheckBox = productRow.findElement(By.cssSelector("input[name='removefromcart']"));
 
@@ -49,6 +54,7 @@ public class WishlistPage extends AbstractPage {
     }
 
     public boolean isProductAbsent(String productName) {
+        logger.debug("Checking whether product is absent: {}", productName);
         By productLocator = By.xpath("//tr[.//a[normalize-space(.)='" + productName + "']]");
         return wait.until(ExpectedConditions.invisibilityOfElementLocated(productLocator));
     }

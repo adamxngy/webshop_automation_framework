@@ -1,5 +1,6 @@
-package com.na.automation.pages;
+package com.na.automation.business.pages;
 
+import com.na.automation.core.page.AbstractPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -12,6 +13,7 @@ public class ProductPage extends AbstractPage {
     }
 
     public boolean isProductDisplayed(String productName) {
+        logger.debug("Checking displayed product: {}", productName);
         By productTitle = By.xpath("//div[contains(@class,'product-name')]/h1");
         return wait.until(ExpectedConditions.visibilityOfElementLocated(productTitle)).getText().equals(productName);
     }
@@ -23,10 +25,12 @@ public class ProductPage extends AbstractPage {
     private WebElement productPrice;
 
     public String getProductName() {
+        logger.debug("Reading product name");
         return wait.until(ExpectedConditions.visibilityOf(productName)).getText();
     }
 
     public String getProductPrice() {
+        logger.debug("Reading product price");
         return wait.until(ExpectedConditions.visibilityOf(productPrice)).getText();
     }
 
@@ -34,6 +38,7 @@ public class ProductPage extends AbstractPage {
     private WebElement addToCompareListButton;
 
     public ComparisonPage addToCompareList() {
+        logger.info("Adding product to comparison list");
         wait.until(ExpectedConditions.elementToBeClickable(addToCompareListButton)).click();
         return new ComparisonPage((driver));
     }
@@ -45,6 +50,7 @@ public class ProductPage extends AbstractPage {
     private WebElement notification;
 
     public ProductPage addToWishList() {
+        logger.info("Adding product to wishlist");
         wait.until(ExpectedConditions.elementToBeClickable(addToWishlistButton)).click();
         wait.until(ExpectedConditions.visibilityOf(notification));
         return this;
@@ -54,6 +60,7 @@ public class ProductPage extends AbstractPage {
     private WebElement wishlistUrl;
 
     public WishlistPage openWishlist() {
+        logger.info("Opening wishlist");
         wait.until(ExpectedConditions.elementToBeClickable(wishlistUrl)).click();
         return new WishlistPage(driver);
     }
