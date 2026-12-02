@@ -44,7 +44,9 @@ public class DriverFactory {
             EdgeOptions options = new EdgeOptions();
 
             if (headless) {
-                options.addArguments("--headless");
+                options.addArguments("--headless=new");
+                options.addArguments("--disable-gpu");
+                options.addArguments("--no-first-run");
             }
 
             return new EdgeDriver(options);
