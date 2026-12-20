@@ -1,5 +1,7 @@
 pipeline {
-    agent any
+    agent {
+            label 'windows-agent'
+        }
 
     tools {
         jdk 'jdk-17'
